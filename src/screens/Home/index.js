@@ -13,7 +13,7 @@ import TableOne from "../../components/Tables/TableOne";
 
 export default function Home(props) {
   const openai = new OpenAI({
-    apiKey: "REMOVED",
+    apiKey: process.env.REACT_APP_OPENAI_API_KEY,
     dangerouslyAllowBrowser: true,
   });
   const pinecone = new Pinecone({

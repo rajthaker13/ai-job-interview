@@ -7,7 +7,7 @@ import { Button, Dialog, DialogPanel } from "@tremor/react";
 
 export default function Profile(props) {
   const openai = new OpenAI({
-    apiKey: "REMOVED",
+    apiKey: process.env.REACT_APP_OPENAI_API_KEY,
     dangerouslyAllowBrowser: true,
   });
 
