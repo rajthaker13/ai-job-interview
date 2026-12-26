@@ -1,70 +1,17 @@
-# Getting Started with Create React App
+# CodeRoyale
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+CodeRoyale’s web interview coach pairs coding problems with a job description. Candidates write code, explain their reasoning in chat and review feedback on both their solution and their explanation.
 
-## Available Scripts
+![Sample coach report with technical and verbal scores, written feedback and related practice problems](docs/interview-report.jpg)
 
-In the project directory, you can run:
+*Local render of the report screen. The scores, comments and problem list come from a fictional practice session.*
 
-### `npm start`
+## A practice session
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- [Profile](src/screens/Profile/index.js) embeds the job description with OpenAI and queries a Pinecone index for up to three matching problems.
+- [Interview](src/screens/Interview/index.js) puts the problem, editor and coaching conversation side by side. The [compiler component](src/components/Editor/Compiler.js) submits code to an external execution service and polls for the result.
+- [Report](src/screens/Report/index.js) groups feedback into technical and verbal scores, suggests related problems and stores the report and transcript in Supabase.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Archive limits
 
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This repository covers individual interview practice. The React client expects a populated problem index, a Supabase user table and external model and code execution services. Opening `/interview` directly skips the problem data passed by the profile screen. To explore the UI in isolation, provide sample router state and mock the service calls. Keep private API keys on a server when reconnecting services.
